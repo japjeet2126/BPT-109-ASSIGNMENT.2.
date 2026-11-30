@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPT-109 Assignment 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#263442;font:16px/1.65 Arial,sans-serif}
+header{background:linear-gradient(135deg,#17324d,#2563a6);color:white;text-align:center;padding:38px 18px}
+header h1{margin:0;font-size:clamp(27px,5vw,40px)}header p{margin:6px}
+main{max-width:950px;margin:25px auto;padding:0 15px}
+nav,.card{background:white;border-radius:12px;padding:22px;margin:18px 0;box-shadow:0 3px 14px #17324d12}
+nav a{display:inline-block;color:#2563a6;text-decoration:none;font-weight:bold;margin:5px 13px 5px 0}
+nav a:hover{text-decoration:underline}h2{color:#17324d;margin-top:0}h3{color:#245887}
+.tag{display:inline-block;background:#eaf2fa;color:#245887;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:12px 0}th,td{border:1px solid #d7e1eb;padding:10px;text-align:left;vertical-align:top}th{background:#eaf1f8;color:#17324d}
+.flow{background:#f0f6fc;border-left:4px solid #2563a6;padding:12px 15px;margin:14px 0;font-weight:bold;color:#21496e}
+footer{text-align:center;color:#64748b;padding:25px;font-size:14px}
+@media(max-width:650px){.card,nav{padding:16px}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header><h1>BPT-109 Assignment – 2</h1><p>Processor, Memory and Storage Devices</p><p>Units 3 and 4</p></header>
+<main>
+<nav><b>Contents:</b><br>
+<a href="#q1">Question 1</a><a href="#q2">Question 2</a><a href="#q3">Question 3</a><a href="#q4">Question 4</a>
+<a href="#q5">Question 5</a><a href="#q6">Question 6</a><a href="#q7">Question 7</a><a href="#q8">Question 8</a>
+</nav>
+
+<section class="card" id="q1"><span class="tag">Question 1 · Remembering</span>
+<h2>Three Main Components of the CPU and Four Types of Main Memory</h2>
+<h3>Three main components of CPU</h3>
+<ol>
+<li><b>Arithmetic Logic Unit (ALU):</b> Performs arithmetic operations such as addition and subtraction, and logical operations such as comparison.</li>
+<li><b>Control Unit (CU):</b> Directs and coordinates computer operations. It fetches and decodes instructions and controls data movement.</li>
+<li><b>Registers:</b> Very small and fast storage locations inside the CPU that temporarily hold data, instructions and addresses.</li>
+</ol>
+<h3>Four types of main memory</h3>
+<table><tr><th>Type</th><th>Key characteristic</th></tr>
+<tr><td>RAM</td><td>Volatile memory; stores programs and data currently in use. Contents are lost when power is switched off.</td></tr>
+<tr><td>ROM</td><td>Non-volatile memory; retains stored instructions without power and commonly stores firmware.</td></tr>
+<tr><td>Cache memory</td><td>Very fast memory that keeps frequently used data and instructions close to the CPU.</td></tr>
+<tr><td>Registers</td><td>Fast, small storage locations within the CPU used during immediate processing.</td></tr></table></section>
+
+<section class="card" id="q2"><span class="tag">Question 2 · Understanding</span>
+<h2>Fetch–Decode–Execute Instruction Cycle</h2>
+<p>The instruction cycle is the repeated process by which the CPU obtains an instruction from memory, understands it and performs it.</p>
+<ol>
+<li><b>Fetch:</b> The Program Counter (PC) contains the address of the next instruction. This address is copied to the Memory Address Register (MAR). The instruction is read from main memory and transferred through the Memory Data Register (MDR) to the Instruction Register (IR). The PC is updated to the next instruction address.</li>
+<li><b>Decode:</b> The Control Unit (CU) interprets the instruction in the IR and identifies the operation and required data.</li>
+<li><b>Execute:</b> The CU sends control signals. The ALU performs the required arithmetic or logical operation using data from registers or memory.</li>
+<li><b>Store:</b> The result may be placed in the accumulator or another register, or written back to main memory through the MDR.</li>
+</ol>
+<h3>Role of registers</h3>
+<ul><li><b>PC:</b> Holds the address of the next instruction.</li><li><b>IR:</b> Holds the current instruction.</li><li><b>MAR:</b> Holds the address of the memory location to be accessed.</li><li><b>MDR:</b> Holds data or instructions being transferred to or from memory.</li><li><b>Accumulator:</b> Temporarily stores intermediate arithmetic and logical results.</li></ul>
+<div class="flow">PC → MAR → Main Memory → MDR → IR → CU decodes → ALU executes → Result stored</div>
+<p>This cycle continues until the program ends or another instruction changes the sequence.</p></section>
+
+<section class="card" id="q3"><span class="tag">Question 3 · Applying</span>
+<h2>Use of Magnetic Disk and Magnetic Tape in a University Computer Centre</h2>
+<h3>Magnetic disk (Hard Disk Drive)</h3><ul>
+<li>Hard disk drives in the university server can store live student records such as admission details, attendance, fees and examination results.</li>
+<li>Staff can access and update records quickly because magnetic disks support direct access.</li>
+<li>Access permissions and regular monitoring help protect records.</li></ul>
+<h3>Magnetic tape</h3><ul>
+<li>Magnetic tape can create periodic backups of the student database, such as daily or weekly backups.</li>
+<li>It stores large amounts of backup data at a relatively low cost.</li>
+<li>Backup copies should be labelled, protected and stored securely, preferably at a separate location. Restoration should be tested regularly.</li></ul>
+<div class="flow">Live student records → Hard disk server → Scheduled backup → Magnetic tape → Secure storage</div>
+<p><b>Conclusion:</b> Hard disks are suitable for quick daily access, while magnetic tape is useful for economical backup and recovery.</p></section>
+
+<section class="card" id="q4"><span class="tag">Question 4 · Analyzing</span>
+<h2>Sequential Access vs Direct Access Storage Devices</h2>
+<table><tr><th>Basis</th><th>Sequential access</th><th>Direct access</th></tr>
+<tr><td>Meaning</td><td>Data is read in sequence, one item after another.</td><td>Data can be accessed directly at a selected location.</td></tr>
+<tr><td>Retrieval method</td><td>The device moves through earlier data to reach the required data.</td><td>The device locates required data without reading all previous data.</td></tr>
+<tr><td>Access time</td><td>Usually slower when required data is far from the starting point.</td><td>Usually faster for locating specific files or records.</td></tr>
+<tr><td>Examples</td><td>Magnetic tape.</td><td>Magnetic disk (HDD) and optical disk (CD/DVD).</td></tr>
+<tr><td>Applications</td><td>Backups, archives and infrequently needed data.</td><td>Operating systems, applications, databases and frequently accessed files.</td></tr>
+<tr><td>Cost per unit</td><td>Generally low for large archival storage.</td><td>Varies by device; generally higher than tape for large-scale archival use.</td></tr></table>
+<p><b>Conclusion:</b> Sequential access is economical for archives, whereas direct access is suitable when quick retrieval is required.</p></section>
+
+<section class="card" id="q5"><span class="tag">Question 5 · Analyzing</span>
+<h2>Comparison of RAM and ROM</h2>
+<table><tr><th>Basis</th><th>RAM (SRAM and DRAM)</th><th>ROM (PROM, EPROM and EEPROM)</th></tr>
+<tr><td>Volatility</td><td>Volatile; data is lost when power is off.</td><td>Non-volatile; data remains without power.</td></tr>
+<tr><td>Speed</td><td>Generally faster; SRAM is faster than DRAM.</td><td>Used mainly for firmware storage rather than high-speed working memory.</td></tr>
+<tr><td>Cost</td><td>SRAM is more expensive; DRAM is cheaper and commonly used as main memory.</td><td>Depends on type and technology.</td></tr>
+<tr><td>Read/write</td><td>Supports frequent reading and writing.</td><td>Read-only in normal use; programmability depends on type.</td></tr>
+<tr><td>Types</td><td>SRAM is faster and does not need refreshing. DRAM needs periodic refreshing.</td><td>PROM is programmed once. EPROM is erased using ultraviolet light. EEPROM is electrically erased and reprogrammed.</td></tr>
+<tr><td>Role</td><td>Holds the operating system, applications and data currently in use.</td><td>Stores firmware and start-up instructions needed during boot-up.</td></tr></table>
+<p><b>During boot-up:</b> The processor begins using firmware stored in non-volatile memory. These instructions initialise hardware and help load the operating system into RAM. During normal operation, active programs and data are mainly handled in RAM.</p></section>
+
+<section class="card" id="q6"><span class="tag">Question 6 · Evaluating</span>
+<h2>Most Suitable Medium for Long-Term Archiving of Institutional Records</h2>
+<p>For a large institution preserving records for many years, a <b>magnetic tape library</b> is generally suitable, provided tapes are stored properly and their data is periodically checked and migrated when necessary.</p>
+<table><tr><th>Factor</th><th>Magnetic tape</th><th>Hard-disk array (RAID/NAS)</th><th>Optical discs</th></tr>
+<tr><td>Capacity</td><td>High capacity; scalable by adding cartridges.</td><td>High capacity and convenient for online storage.</td><td>Lower capacity per disc; many discs may be needed.</td></tr>
+<tr><td>Cost per GB</td><td>Usually low for large archives.</td><td>Usually higher because drives and systems are required.</td><td>Can be economical for small collections.</td></tr>
+<tr><td>Durability</td><td>Good with proper storage and handling; needs checking.</td><td>Drives can fail; RAID is not a substitute for backup.</td><td>Can last for years, but discs may be scratched or damaged.</td></tr>
+<tr><td>Retrieval time</td><td>Slower; tape may need to be mounted and searched.</td><td>Fast access to stored records.</td><td>Usually slower than hard disks for frequent access.</td></tr></table>
+<p><b>Justification:</b> Tape offers high capacity and low cost per GB, making it useful for information not accessed every day. A hard-disk system can hold frequently needed records, while a separate backup copy protects against data loss.</p>
+<p><b>Conclusion:</b> Use magnetic tape for the main long-term archive, maintain a separate backup copy, test restoration and periodically check stored media.</p></section>
+
+<section class="card" id="q7"><span class="tag">Question 7 · Evaluating</span>
+<h2>Is Increasing CPU Clock Speed Alone the Best Way to Improve Performance?</h2>
+<p>No. Increasing clock speed can improve the number of processing cycles per second, but it is not the only factor that determines computer performance.</p>
+<ol>
+<li><b>Clock speed:</b> Higher speed can allow more cycles per second, but heat, power use and processor design can limit the benefit.</li>
+<li><b>Cache memory size:</b> A larger or more effective cache keeps frequently used data near the CPU and reduces delays accessing RAM.</li>
+<li><b>Word length:</b> The number of bits a processor can handle at a time. A larger word length can help with larger data in suitable tasks.</li>
+<li><b>Number of cores:</b> Multiple cores can handle several tasks or program sections at the same time when software supports parallel processing.</li>
+<li><b>Main memory capacity:</b> Adequate RAM allows more programs and data to remain available. Insufficient RAM can make the system rely on slower storage.</li>
+</ol>
+<div class="flow">Overall performance = CPU speed + cache efficiency + cores + word length + sufficient RAM</div>
+<p><b>Conclusion:</b> A balanced system is better than simply increasing clock speed. CPU, cache and RAM should work together according to the workload.</p></section>
+
+<section class="card" id="q8"><span class="tag">Question 8 · Creating</span>
+<h2>Balanced Computer Configuration for a College Lab of 60 Students</h2>
+<p>A college lab for 60 students needs reliable systems for office applications, web browsing, educational software and basic programming within a limited budget.</p>
+<table><tr><th>Component</th><th>Suggested specification</th><th>Reason</th></tr>
+<tr><td>CPU</td><td>Modern 4-core or 6-core processor with integrated graphics</td><td>Suitable for everyday educational tasks while controlling cost.</td></tr>
+<tr><td>RAM</td><td>8 GB DDR4/DDR5, upgradeable to 16 GB</td><td>Supports common student applications and future upgrades.</td></tr>
+<tr><td>Cache</td><td>Processor's built-in L1, L2 and L3 cache</td><td>Keeps frequently used instructions and data close to the CPU.</td></tr>
+<tr><td>Primary storage</td><td>256 GB SSD</td><td>Fast booting and application loading.</td></tr>
+<tr><td>Backup / mass storage</td><td>Central NAS or external backup drive with scheduled backups</td><td>Stores shared files and backup copies for recovery.</td></tr>
+<tr><td>Network</td><td>Reliable wired Ethernet and secure Wi-Fi where required</td><td>Supports shared learning resources and internet access.</td></tr></table>
+<h3>Lab-level arrangement</h3><ul>
+<li>Provide 60 computers with the same basic configuration for easier maintenance.</li>
+<li>Use a central server or NAS for shared learning material and controlled file storage.</li>
+<li>Schedule regular backups and keep an additional copy in a separate secure location.</li>
+<li>Install licensed operating systems, educational software and updated security protection.</li>
+<li>Use surge protection or UPS for important equipment and maintain it regularly.</li></ul>
+<div class="flow">60 student computers → College network → Central server / NAS → Scheduled backup → Separate secure copy</div>
+<p><b>Conclusion:</b> A mid-range multi-core CPU, 8 GB upgradeable RAM, SSD storage and centralised backup provide a practical balance of performance, reliability and cost for a 60-student computer lab.</p></section>
+</main>
+<footer>BPT-109 Assignment – 2 | Processor, Memory and Storage Devices</footer>
+</body>
+</html>
